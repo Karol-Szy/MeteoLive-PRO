@@ -1,11 +1,3 @@
-"""Lokalny serwer HTTP dla MeteoLive PRO.
-
-Uruchomienie z katalogu projektu:  py serwer.py   (opcjonalnie numer portu, np. py serwer.py 8000)
-
-W odróżnieniu od „py -m http.server” obsługuje zapytania Range, dzięki czemu w filmie
-działa przewijanie i rozdziały, oraz wyłącza pamięć podręczną, więc po zmianie plików
-wystarczy odświeżyć stronę.
-"""
 import functools
 import http.server
 import os

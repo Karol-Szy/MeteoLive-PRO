@@ -1,17 +1,3 @@
-"""Montuje film edukacyjny „Cztery pory roku” i tworzy do niego ścieżkę dźwiękową.
-
-Uruchomienie z katalogu projektu (wymaga Pillow, NumPy i FFmpeg w PATH):
-    python docs/generuj_film.py <folder z klipami>
-
-Obraz: cztery 5-sekundowe klipy tej samej górskiej doliny wygenerowane w PixVerse V6
-(tryb obraz + tekst, opisy w docs/PROMPTY_FILMU.md). W folderze muszą leżeć pliki
-wiosna.mp4, lato.mp4, jesien.mp4 i zima.mp4. Skrypt sprowadza je do 1280×720, łączy
-płynnymi przejściami, lekko wyrównuje kolory i dodaje tytuły pór roku. Klipy źródłowe
-nie są dołączone do projektu – leżą u autora.
-
-Dźwięk nie pochodzi z klipów. Jest syntetyzowany w tym skrypcie osobno dla każdej pory roku
-i zgrany z wydarzeniami w obrazie: ulewa, tęcza, jaskółki, klucz gęsi, zimowy wiatr.
-"""
 from pathlib import Path
 import math
 import subprocess
@@ -70,8 +56,6 @@ def window(t, start, end, fade=0.8):
 
 
 class Clip:
-    """Czyta kolejne klatki fragmentu klipu przez FFmpeg."""
-
     def __init__(self, path, start, length):
         self.size = W * H * 3
         self.process = subprocess.Popen([
