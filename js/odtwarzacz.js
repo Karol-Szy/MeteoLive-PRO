@@ -49,6 +49,7 @@ export function initPlayer() {
   function setCaptions(on) {
     captionsOn = on;
     captions.setAttribute('aria-pressed', String(on));
+    frame.classList.toggle('has-captions', on);
     showCue();
   }
 
@@ -75,6 +76,13 @@ export function initPlayer() {
     if (Number.isFinite(video.duration)) video.currentTime = (Number(range.value) * video.duration) / 100;
     sync();
   });
+  range.addEventListener('keydown', event => {
+    const jump = { ArrowRight: 5, ArrowUp: 5, PageUp: 10, ArrowLeft: -5, ArrowDown: -5, PageDown: -10 }[event.key];
+    if (jump === undefined || !Number.isFinite(video.duration)) return;
+    event.preventDefault();
+    video.currentTime = Math.min(video.duration, Math.max(0, video.currentTime + jump));
+    sync();
+  });
   mute.addEventListener('click', () => {
     video.muted = !video.muted;
     setIcon(mute, video.muted ? 'i-mute' : 'i-volume');
@@ -90,5 +98,6 @@ export function initPlayer() {
     if (video.paused) toggle();
   }));
   video.addEventListener('error', () => { clock.textContent = 'Nie udało się załadować filmu'; });
+  frame.classList.add('has-captions');
   sync();
 }

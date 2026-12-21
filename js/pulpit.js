@@ -131,13 +131,13 @@ function renderHighlights(data, air, i, d) {
   $('aqiValue').textContent = o.num(aqi);
   $('aqiLabel').textContent = info.label;
   $('aqiLabel').dataset.tone = info.tone;
-  $('aqiMarker').style.left = `${o.isNum(aqi) ? clamp(aqi, 0, 100) : 0}%`;
+  $('aqiMarker').style.setProperty('--share', String(o.isNum(aqi) ? clamp(aqi, 0, 100) / 100 : 0));
   $('aqiMarker').hidden = !o.isNum(aqi);
   $('aqiFoot').textContent = air ? `PM2,5: ${o.num(air.pm2_5, 1)} · PM10: ${o.num(air.pm10, 1)} µg/m³` : 'Brak danych o jakości powietrza';
 
   const humidity = c.relative_humidity_2m;
   $('humValue').textContent = o.num(humidity);
-  $('humBar').style.height = `${o.isNum(humidity) ? clamp(humidity, 0, 100) : 0}%`;
+  $('humBar').style.setProperty('--share', String(o.isNum(humidity) ? clamp(humidity, 0, 100) / 100 : 0));
   $('humFoot').textContent = `Punkt rosy: ${o.deg(o.dewPoint(c.temperature_2m, humidity))}`;
 
   $('feelsValue').textContent = o.deg(c.apparent_temperature);

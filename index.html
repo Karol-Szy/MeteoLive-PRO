@@ -78,6 +78,7 @@
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
     <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
     <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.5 3 6 13.2h5.2L10.5 21 18 10.8h-5.2L13.5 3Z"/></symbol>
   </svg>
 
   <div class="app">
@@ -108,8 +109,8 @@
         <div class="search" id="search">
           <svg class="i search-icon" aria-hidden="true"><use href="#i-search"/></svg>
           <label for="searchInput" class="visually-hidden">Szukaj miejscowości</label>
-          <input id="searchInput" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="searchList" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Szukaj miasta, np. Poznań">
-          <kbd aria-hidden="true">/</kbd>
+          <input id="searchInput" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="searchList" aria-keyshortcuts="Control+K Meta+K" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Szukaj miasta, np. Poznań">
+          <kbd aria-hidden="true">Ctrl K</kbd>
           <ul id="searchList" class="search-list" role="listbox" aria-label="Wyniki wyszukiwania" hidden></ul>
         </div>
 
@@ -118,7 +119,7 @@
             <span class="live-dot" aria-hidden="true"></span><span id="liveLabel">ŁADOWANIE</span><time id="localClock">--:--</time>
           </p>
           <button class="icon-btn" id="refreshButton" type="button" aria-label="Odśwież dane pogodowe" title="Odśwież dane"><svg class="i" aria-hidden="true"><use href="#i-refresh"/></svg></button>
-          <button class="icon-btn" id="motionToggle" type="button" aria-pressed="false" aria-label="Wstrzymaj animacje" title="Wstrzymaj animacje"><svg class="i" aria-hidden="true"><use id="motionIcon" href="#i-pause"/></svg></button>
+          <button class="icon-btn" id="motionToggle" type="button" aria-label="Wstrzymaj animacje" title="Wstrzymaj animacje"><svg class="i" aria-hidden="true"><use id="motionIcon" href="#i-pause"/></svg></button>
         </div>
       </header>
 
@@ -160,7 +161,7 @@
                     <svg class="compass" viewBox="0 0 100 100" aria-hidden="true">
                       <circle cx="50" cy="50" r="46" class="compass-ring"/>
                       <g id="compassTicks" class="compass-ticks"></g>
-                      <text x="50" y="21">N</text><text x="81" y="54">E</text><text x="50" y="87">S</text><text x="19" y="54">W</text>
+                      <text x="50" y="21">N</text><text x="81" y="54">E</text><text x="50" y="85.5">S</text><text x="19" y="54">W</text>
                       <g id="compassNeedle" class="compass-needle"><path d="M50 26 56 50H44Z" class="needle-head"/><path d="M50 74 44 50h12Z" class="needle-tail"/></g>
                       <circle cx="50" cy="50" r="4.5" class="compass-hub"/>
                     </svg>
@@ -340,7 +341,7 @@
                 <div class="studio-caption">
                   <h3 id="sceneTitle">Słoneczny dzień</h3>
                   <p id="sceneDetail">Promienie słońca i pojedyncze chmury</p>
-                  <p class="studio-hint">Ruch kursora lub palca nad sceną zmienia wiatr; w scenie „Burza” kliknięcie wywołuje błyskawicę.</p>
+                  <p class="studio-hint">Ruch kursora lub palca nad sceną zmienia wiatr; w scenie „Burza” kliknięcie wywołuje błyskawicę. Z klawiatury: suwak „Wiatr” i przycisk „Wywołaj błyskawicę”.</p>
                 </div>
                 <div class="scene-switch" role="group" aria-label="Wybierz zjawisko do animacji">
                   <button type="button" class="scene-btn is-active" data-scene="sun" aria-pressed="true"><svg class="wi" aria-hidden="true"><use href="#wi-sun"/></svg><span>Słońce</span></button>
@@ -348,10 +349,16 @@
                   <button type="button" class="scene-btn" data-scene="storm" aria-pressed="false"><svg class="wi" aria-hidden="true"><use href="#wi-storm"/></svg><span>Burza</span></button>
                   <button type="button" class="scene-btn" data-scene="snow" aria-pressed="false"><svg class="wi" aria-hidden="true"><use href="#wi-snow"/></svg><span>Śnieg</span></button>
                 </div>
+                <button type="button" class="strike-btn" id="strikeButton" hidden><svg class="i" aria-hidden="true"><use href="#i-bolt"/></svg>Wywołaj błyskawicę</button>
                 <div class="speed">
                   <label for="speedRange">Prędkość</label>
                   <input type="range" id="speedRange" min="1" max="5" value="3">
                   <output for="speedRange" id="speedValue">3 / 5</output>
+                </div>
+                <div class="speed">
+                  <label for="windRange">Wiatr</label>
+                  <input type="range" id="windRange" min="-5" max="5" step="1" value="0" aria-valuetext="brak wiatru">
+                  <output for="windRange" id="windRangeValue">0</output>
                 </div>
               </div>
             </article>
@@ -362,7 +369,7 @@
                 <span class="tag">Animowane SVG</span>
               </div>
               <div class="cycle-art">
-                <object id="waterCycle" type="image/svg+xml" data="svg/cykl-wody.svg" role="img" aria-label="Animowany schemat obiegu wody w przyrodzie: parowanie, skraplanie, opad i powrót wody"><img src="svg/cykl-wody.svg" alt="Schemat obiegu wody w przyrodzie"></object>
+                <object id="waterCycle" type="image/svg+xml" data="svg/cykl-wody.svg" role="img" tabindex="-1" aria-label="Animowany schemat obiegu wody w przyrodzie: parowanie, skraplanie, opad i powrót wody"><img src="svg/cykl-wody.svg" alt="Schemat obiegu wody w przyrodzie"></object>
               </div>
               <ol class="cycle-steps">
                 <li><span>01</span><div><h4>Parowanie</h4><p>Słońce ogrzewa wodę, a para unosi się w górę.</p></div></li>

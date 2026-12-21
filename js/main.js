@@ -127,7 +127,6 @@ function setMotion(off) {
   ambient.setPaused(off);
   studio.setPaused(off);
   const button = $('motionToggle');
-  button.setAttribute('aria-pressed', String(off));
   button.setAttribute('aria-label', off ? 'Wznów animacje' : 'Wstrzymaj animacje');
   button.title = off ? 'Wznów animacje' : 'Wstrzymaj animacje';
   $('motionIcon').setAttribute('href', off ? '#i-play' : '#i-pause');
@@ -191,6 +190,7 @@ function initControls() {
       other.setAttribute('aria-pressed', String(on));
     });
     studio.setScene(scene);
+    $('strikeButton').hidden = scene !== 'storm';
     $('sceneTitle').textContent = SCENES[scene][0];
     $('sceneDetail').textContent = SCENES[scene][1];
     $('sceneCount').textContent = `0${SCENE_ORDER.indexOf(scene) + 1} / 04`;
@@ -202,12 +202,21 @@ function initControls() {
     return (event.clientX - box.left) / box.width;
   };
   const onControls = event => event.target.closest('.studio-bottom, .studio-top');
+  const baseWind = () => Number($('windRange').value) / 5;
   stage.addEventListener('pointermove', event => { if (!onControls(event)) studio.setWind((share(event) - 0.5) * 2); });
-  stage.addEventListener('pointerleave', () => studio.setWind(0));
+  stage.addEventListener('pointerleave', () => studio.setWind(baseWind()));
   stage.addEventListener('click', event => {
     if (onControls(event)) return;
-    if (!studio.strike(share(event))) $('sceneDetail').textContent = 'Błyskawice wywołasz kliknięciem w scenie „Burza”.';
+    if (!studio.strike(share(event))) $('sceneDetail').textContent = 'Błyskawice wywołasz w scenie „Burza”: kliknięciem w scenie albo przyciskiem.';
   });
+
+  $('windRange').addEventListener('input', event => {
+    const value = Number(event.target.value);
+    studio.setWind(value / 5);
+    $('windRangeValue').textContent = value < 0 ? `← ${-value}` : value > 0 ? `${value} →` : '0';
+    event.target.setAttribute('aria-valuetext', value === 0 ? 'brak wiatru' : `${value < 0 ? 'w lewo' : 'w prawo'}, ${Math.abs(value)} z 5`);
+  });
+  $('strikeButton').addEventListener('click', () => studio.strike(0.2 + Math.random() * 0.6));
 
   $('speedRange').addEventListener('input', event => {
     studio.setSpeed(event.target.value);

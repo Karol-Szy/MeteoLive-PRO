@@ -58,7 +58,7 @@ function buildSvg(wrap) {
 export function initMap(wrap, list, onSelect) {
   wrap.style.aspectRatio = `${W} / ${H}`;
   const { defs, heat } = buildSvg(wrap);
-  const layer = html('div', { className: 'map-markers' });
+  const layer = html('div', { className: 'map-markers', attrs: { 'aria-hidden': 'true' } });
   wrap.append(layer);
   let cities = [];
   let place = null;
@@ -71,7 +71,7 @@ export function initMap(wrap, list, onSelect) {
     const temp = deg(item.current?.temperature_2m);
     const button = html('button', {
       className: `map-marker${selected ? ' is-selected' : ''}${custom ? ' is-custom' : ''}`,
-      attrs: { type: 'button', 'aria-label': `${item.name}: ${temp}, ${weather.label}` }
+      attrs: { type: 'button', tabindex: '-1', 'aria-label': `${item.name}: ${temp}, ${weather.label}` }
     });
     if (!custom) button.append(icon(weather.icon));
     button.append(document.createTextNode(custom ? `${item.name} ${temp}` : temp));

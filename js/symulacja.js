@@ -133,6 +133,13 @@ export class WeatherSimulation {
     this.flash = 1;
     this.bolt = this.makeBolt(share * this.w);
     this.draw();
+    if (this.paused || this.reduce.matches) {
+      clearTimeout(this.boltTimer);
+      this.boltTimer = setTimeout(() => {
+        this.flash = 0;
+        this.draw();
+      }, 700);
+    }
     return true;
   }
 

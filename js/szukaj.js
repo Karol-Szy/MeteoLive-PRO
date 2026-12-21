@@ -112,11 +112,14 @@ export function initSearch(onSelect) {
 
   input.addEventListener('blur', close);
 
+  const hint = document.querySelector('#search kbd');
+  if (hint && /Mac|iPhone|iPad/.test(navigator.userAgentData?.platform ?? navigator.platform ?? '')) hint.textContent = '⌘ K';
+
   document.addEventListener('keydown', event => {
-    const typing = event.target.closest?.('input, textarea, select, [contenteditable="true"]');
-    if (event.key === '/' && !typing && !event.ctrlKey && !event.metaKey) {
+    if (event.code === 'KeyK' && (event.ctrlKey || event.metaKey) && !event.altKey && !event.shiftKey) {
       event.preventDefault();
       input.focus();
+      input.select();
     }
   });
 }
