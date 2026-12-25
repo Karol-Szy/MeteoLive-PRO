@@ -28,8 +28,8 @@
   --radius: 28px;
   --radius-sm: 20px;
   --shadow: 0 1px 0 rgba(255, 255, 255, .05) inset, 0 24px 60px -28px rgba(0, 0, 0, .75);
-  --font: "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --font-display: "Inter Display", "Inter", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --font: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-display: "Inter Display", "Inter", "Segoe UI", system-ui, sans-serif;
   --sidebar: 96px;
   --gap: 20px;
 }
