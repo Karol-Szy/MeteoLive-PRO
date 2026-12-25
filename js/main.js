@@ -167,6 +167,12 @@ function initControls() {
     updateCities();
   });
   $('motionToggle').addEventListener('click', () => setMotion(!state.motionOff));
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  $('motionToggle').hidden = calm.matches;
+  calm.addEventListener('change', () => {
+    $('motionToggle').hidden = calm.matches;
+    setMotion(calm.matches);
+  });
   $('waterCycle').addEventListener('load', syncCycleMotion);
 
   document.querySelectorAll('[data-scroll]').forEach(button => button.addEventListener('click', () => {
