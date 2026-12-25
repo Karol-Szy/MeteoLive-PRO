@@ -2,7 +2,7 @@
 
 | Pole | Do uzupełnienia |
 |---|---|
-| Grupa laboratoryjna | 1 |
+| Grupa laboratoryjna | brak podziału na grupy |
 | Osoba 1 (imię, nazwisko, nr albumu) | Karol Szymczak, nr albumu 21504 |
 | Osoba 2 (imię, nazwisko, nr albumu) | praca samodzielna |
 | Temat projektu | MeteoLive PRO – pulpit pogodowy (temat 4: „Pogoda i klimat – dashboard”) |
