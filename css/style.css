@@ -778,3 +778,6 @@ main:focus { outline: none; }
   .wind-body { gap: 2px; }
   .tile-wind .tile-value { font-size: 1.6rem; }
 }
+@media (max-width: 860px) {
+  html { scroll-padding-bottom: calc(90px + env(safe-area-inset-bottom)); }
+}
