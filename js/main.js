@@ -167,7 +167,7 @@ function initControls() {
     updateCities();
   });
   $('motionToggle').addEventListener('click', () => setMotion(!state.motionOff));
-    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
   $('motionToggle').hidden = calm.matches;
   calm.addEventListener('change', () => {
     $('motionToggle').hidden = calm.matches;

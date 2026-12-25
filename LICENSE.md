@@ -7,5 +7,3 @@ Ujęcia filmu „Cztery pory roku” (`media/cztery-pory-roku.mp4`) zostały wyg
 Obrazy w galerii (`media/galeria/`) zostały wygenerowane przez autora projektu w ChatGPT (OpenAI). Zgodnie z warunkami korzystania OpenAI prawa do wygenerowanych treści przysługują użytkownikowi; szczegóły w README (sekcja „Dane i materiały”).
 
 Dane pogodowe pobierane z Open-Meteo podlegają licencji danych CC BY 4.0 i wymagają wskazania źródła (https://open-meteo.com/). Zasady korzystania z API, w tym ograniczenia wykorzystania niekomercyjnego, określa operator usługi.
-
-Nie przypisano gotowej paczce publicznej licencji na kod. Autor, przed dalszym rozpowszechnianiem, powinien zdecydować o warunkach udostępniania własnych zmian i ostatecznego projektu.
