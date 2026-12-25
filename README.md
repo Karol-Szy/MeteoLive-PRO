@@ -104,9 +104,9 @@ Przy projekcie korzystałem z trzech narzędzi AI:
 
 ## Wyniki Lighthouse
 
-Performance: 89 | Accessibility: 95 | Best Practices: 100 | SEO: 100
+Performance: 100 | Accessibility: 100 | Best Practices: 100 | SEO: 100
 
-Pomiar z 19.11.2026, tryb Desktop, wersja online (https://karol-szy.github.io/MeteoLive-PRO/). Pełny raport: `docs/lighthouse.html`.
+Pomiar z 25.12.2026, tryb Desktop, wersja online (https://karol-szy.github.io/MeteoLive-PRO/). Pełny raport: `docs/lighthouse.html`.
 
 ## Wdrożenie
 
